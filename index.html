@@ -1,0 +1,817 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>English Grammar Quest – Simple Present & Present Progressive</title>
+<style>
+  :root{
+    --c1:#7c4dff; --c2:#4dd0ff; --good:#2ecc71; --bad:#ff5a5f;
+    --ink:#222b45; --card:#ffffff; --soft:#f1f3ff; --gold:#ffcc33;
+  }
+  *{box-sizing:border-box; -webkit-tap-highlight-color:transparent;}
+  html,body{margin:0; padding:0;}
+  body{
+    font-family:"Chalkboard SE","Comic Sans MS","Comic Neue",system-ui,sans-serif;
+    color:var(--ink);
+    background:linear-gradient(135deg,#7c4dff 0%,#4dd0ff 100%);
+    min-height:100vh;
+    display:flex; flex-direction:column; align-items:center;
+    padding:14px;
+  }
+  .wrap{width:100%; max-width:680px;}
+  .card{
+    background:var(--card); border-radius:24px; padding:22px;
+    box-shadow:0 14px 40px rgba(0,0,0,.25); margin-bottom:16px;
+  }
+  h1{font-size:1.7rem; margin:.2em 0; text-align:center; line-height:1.2;}
+  h2{font-size:1.25rem; margin:.3em 0;}
+  p{line-height:1.5;}
+  .center{text-align:center;}
+  .muted{color:#7a86a8;}
+  .emoji-big{font-size:3rem; display:block; text-align:center; margin:4px 0;}
+
+  /* Buttons */
+  button{font-family:inherit; cursor:pointer; border:none;}
+  .btn{
+    display:block; width:100%; padding:16px 18px; margin:10px 0;
+    font-size:1.1rem; font-weight:bold; border-radius:18px;
+    background:var(--soft); color:var(--ink);
+    border:3px solid transparent; transition:transform .08s, box-shadow .12s, background .12s;
+    text-align:left;
+  }
+  .btn:hover{background:#e7eaff;}
+  .btn:active{transform:scale(.97);}
+  .btn .sub{display:block; font-weight:normal; font-size:.85rem; color:#7a86a8;}
+  .btn.primary{
+    background:linear-gradient(135deg,var(--c1),var(--c2)); color:#fff; text-align:center;
+    box-shadow:0 6px 0 #5b34c9;
+  }
+  .btn.primary:active{box-shadow:0 2px 0 #5b34c9; transform:translateY(3px);}
+  .btn.ghost{background:#fff; border:3px solid #e0e4f5; text-align:center; font-size:1rem; padding:12px;}
+  .row{display:flex; gap:10px; flex-wrap:wrap;}
+  .row .btn{margin:8px 0;}
+  .row > *{flex:1 1 0; min-width:120px;}
+
+  input[type=text]{
+    width:100%; padding:14px 16px; font-size:1.15rem; font-family:inherit;
+    border:3px solid #d8def5; border-radius:16px; outline:none; color:var(--ink);
+  }
+  input[type=text]:focus{border-color:var(--c1);}
+
+  /* HUD */
+  .hud{
+    display:flex; align-items:center; gap:10px; flex-wrap:wrap;
+    background:rgba(255,255,255,.18); border-radius:18px; padding:10px 14px; margin-bottom:12px;
+    color:#fff;
+  }
+  .hud .name{font-weight:bold; font-size:1.05rem;}
+  .hud .pill{background:rgba(255,255,255,.25); border-radius:999px; padding:4px 12px; font-weight:bold; font-size:.95rem;}
+  .xpwrap{flex:1 1 100%; }
+  .xpbar{height:14px; background:rgba(255,255,255,.25); border-radius:999px; overflow:hidden;}
+  .xpfill{height:100%; width:0%; background:linear-gradient(90deg,var(--gold),#ff8a00); transition:width .5s;}
+  .xptxt{font-size:.8rem; color:#fff; margin-top:3px; display:flex; justify-content:space-between;}
+
+  .qmeta{display:flex; justify-content:space-between; align-items:center; margin-bottom:6px; color:#7a86a8; font-size:.9rem;}
+  .tag{display:inline-block; padding:3px 10px; border-radius:999px; font-size:.8rem; font-weight:bold; color:#fff;}
+  .tag.sp{background:#ff8a00;}
+  .tag.pp{background:#2bbbf0;}
+  .tag.mix{background:#9b59b6;}
+  .formtag{display:inline-block; background:#16a085; color:#fff; font-weight:bold; padding:6px 16px; border-radius:999px; font-size:1rem; box-shadow:0 3px 0 #0e7a64;}
+
+  .question{font-size:1.35rem; line-height:1.6; margin:8px 0 16px; font-weight:bold;}
+  .blank{display:inline-block; min-width:70px; border-bottom:4px dotted var(--c1); margin:0 4px;}
+  .hint{color:#9b59b6; font-weight:bold;}
+
+  .opt{
+    display:block; width:100%; text-align:center; padding:16px; margin:9px 0;
+    font-size:1.2rem; font-weight:bold; border-radius:16px;
+    background:var(--soft); border:3px solid #e0e4f5; color:var(--ink);
+    transition:transform .08s;
+  }
+  .opt:hover{background:#e7eaff;}
+  .opt:active{transform:scale(.97);}
+  .opt.correct{background:#d6f7e2; border-color:var(--good); color:#1a7a44;}
+  .opt.wrong{background:#ffe1e2; border-color:var(--bad); color:#b3262a;}
+  .opt:disabled{cursor:default; opacity:1;}
+
+  .twocol{display:flex; gap:12px;}
+  .twocol .opt{flex:1;}
+
+  /* build / drag */
+  .slots{min-height:60px; display:flex; flex-wrap:wrap; gap:8px; padding:12px;
+    border:3px dashed #c9d0ee; border-radius:16px; background:#fafbff; margin-bottom:12px;}
+  .pool{display:flex; flex-wrap:wrap; gap:8px; margin-bottom:12px;}
+  .chip{
+    padding:10px 14px; font-size:1.1rem; font-weight:bold; border-radius:12px;
+    background:linear-gradient(135deg,#fff0c2,#ffd866); border:2px solid #e8be3e; color:#7a5a00;
+  }
+  .chip.placed{background:linear-gradient(135deg,#e7e0ff,#c9b8ff); border-color:#a98bff; color:#4a3a8c;}
+  .slots:empty::before{content:"Tippe unten die Wörter in der richtigen Reihenfolge an…"; color:#aab; font-weight:normal; font-size:.95rem;}
+
+  /* feedback */
+  .feedback{border-radius:18px; padding:14px 16px; margin-top:4px; font-size:1.05rem; line-height:1.55; display:none;}
+  .feedback.show{display:block; animation:pop .25s;}
+  .feedback.ok{background:#d6f7e2; border:3px solid var(--good);}
+  .feedback.no{background:#ffe9ea; border:3px solid var(--bad);}
+  .feedback .head{font-weight:bold; font-size:1.15rem; display:block; margin-bottom:4px;}
+  .feedback .why{display:block;}
+  .feedback .why b{color:var(--c1);}
+
+  @keyframes pop{from{transform:scale(.9); opacity:0;} to{transform:scale(1); opacity:1;}}
+
+  /* result */
+  .stat{display:flex; justify-content:space-between; padding:10px 4px; border-bottom:2px dashed #eef1ff; font-size:1.05rem;}
+  .stat b{font-size:1.15rem;}
+  .badges{display:flex; flex-wrap:wrap; gap:10px; justify-content:center; margin-top:10px;}
+  .badge{background:#fff7e0; border:3px solid var(--gold); border-radius:16px; padding:10px; width:96px; text-align:center; font-size:.8rem; font-weight:bold;}
+  .badge .be{font-size:1.8rem; display:block;}
+  .badge.locked{background:#f3f4f8; border-color:#dde1ee; color:#aab; filter:grayscale(.6); opacity:.7;}
+  .badge.new{animation:wiggle .6s ease 2; box-shadow:0 0 0 4px rgba(255,204,51,.35);}
+  @keyframes wiggle{0%,100%{transform:rotate(0)}25%{transform:rotate(-6deg)}75%{transform:rotate(6deg)}}
+
+  /* leaderboard */
+  table{width:100%; border-collapse:collapse; font-size:1rem;}
+  th,td{padding:10px 8px; text-align:left; border-bottom:2px solid #eef1ff;}
+  th{color:#7a86a8; font-size:.85rem;}
+  tr.me{background:#fff7e0;}
+  .rank{font-weight:bold; width:34px; text-align:center;}
+
+  /* toast / levelup */
+  .toast{
+    position:fixed; left:50%; top:18%; transform:translateX(-50%) scale(.8);
+    background:linear-gradient(135deg,var(--gold),#ff8a00); color:#5a3b00;
+    font-weight:bold; font-size:1.2rem; padding:16px 26px; border-radius:20px;
+    box-shadow:0 12px 30px rgba(0,0,0,.3); opacity:0; pointer-events:none; z-index:50; text-align:center;
+  }
+  .toast.show{animation:toastpop 2.4s ease forwards;}
+  @keyframes toastpop{
+    0%{opacity:0; transform:translateX(-50%) scale(.7);}
+    12%{opacity:1; transform:translateX(-50%) scale(1.05);}
+    20%{transform:translateX(-50%) scale(1);}
+    80%{opacity:1;}
+    100%{opacity:0; transform:translateX(-50%) translateY(-20px) scale(.9);}
+  }
+
+  .topbar{display:flex; justify-content:space-between; align-items:center; width:100%; max-width:680px; margin-bottom:10px;}
+  .icon-btn{background:rgba(255,255,255,.2); color:#fff; font-size:1.3rem; border-radius:14px; padding:8px 12px;}
+  .hide{display:none !important;}
+
+  .confetti{position:fixed; top:-20px; width:12px; height:18px; z-index:40; pointer-events:none; border-radius:3px;}
+  footer{color:rgba(255,255,255,.85); font-size:.8rem; text-align:center; margin-top:4px; max-width:680px;}
+</style>
+</head>
+<body>
+
+<div class="topbar wrap">
+  <div style="color:#fff; font-weight:bold; font-size:1.05rem;">🌍 Grammar Quest</div>
+  <div>
+    <button class="icon-btn" id="soundBtn" title="Ton an/aus">🔊</button>
+    <button class="icon-btn" id="homeBtn" title="Startseite">🏠</button>
+  </div>
+</div>
+
+<!-- ============ START ============ -->
+<div class="wrap" id="screen-start">
+  <div class="card center">
+    <span class="emoji-big">🦊📚</span>
+    <h1>English Grammar Quest</h1>
+    <p class="muted">Simple Present &amp; Present Progressive – üben, leveln, gewinnen!</p>
+    <input type="text" id="nameInput" placeholder="Schreib deinen Namen hier…" maxlength="16" autocomplete="off" spellcheck="false">
+    <div id="welcomeBack" class="muted center hide" style="margin-top:8px;"></div>
+  </div>
+
+  <div class="card">
+    <h2 class="center">Wähle dein Abenteuer 🚀</h2>
+    <button class="btn" data-mode="sp"><span class="tag sp">Simple Present</span>
+      <span class="sub">Aussagen, Fragen &amp; Verneinungen (every day, always …)</span></button>
+    <button class="btn" data-mode="pp"><span class="tag pp">Present Progressive</span>
+      <span class="sub">Aussagen, Fragen &amp; Verneinungen (Look!, now …)</span></button>
+    <button class="btn" data-mode="mixed"><span class="tag mix">Gemischt</span>
+      <span class="sub">Beide Zeiten – Aussage, Frage oder Verneinung?</span></button>
+    <button class="btn primary" data-mode="mega">🏆 Mega-Mix (alles!)
+      <span class="sub" style="color:#eee;">Die große Challenge mit extra Fragen</span></button>
+    <button class="btn ghost" id="boardBtn">📊 Bestenliste ansehen</button>
+    <button class="btn ghost" id="helpBtn">❓ Wie funktioniert das?</button>
+  </div>
+  <footer>Tipp für die Klasse: An einem Rechner kann jedes Kind seinen Namen eingeben – Level &amp; Punkte bleiben gespeichert und landen in der Bestenliste. 🔒 Alles bleibt nur auf diesem Gerät.</footer>
+</div>
+
+<!-- ============ HELP ============ -->
+<div class="wrap hide" id="screen-help">
+  <div class="card">
+    <h1 class="center">❓ So spielst du</h1>
+    <p>🎯 Beantworte Fragen zu <b>Simple Present</b> und <b>Present Progressive</b>.</p>
+    <p>✨ Für jede richtige Antwort bekommst du <b>XP (Punkte)</b>. Mit XP steigst du im <b>Level</b> auf!</p>
+    <p>🔥 Mehrere richtige Antworten hintereinander = <b>Serie</b> = noch mehr Punkte!</p>
+    <p>🏅 Sammle <b>Abzeichen</b> und vergleiche deine Punkte in der <b>Bestenliste</b>.</p>
+    <hr>
+    <p class="muted"><b>Kurz erklärt:</b><br>
+    🟠 <b>Simple Present</b> = etwas passiert <b>regelmäßig</b> (every day, always, often, on Mondays).<br>
+    🔵 <b>Present Progressive</b> = etwas passiert <b>genau jetzt</b> (Look!, Listen!, now, at the moment) → <b>am/is/are + Verb-ing</b>.</p>
+    <hr>
+    <p class="muted"><b>Fragen &amp; Verneinungen:</b><br>
+    ❓ Simple Present: <b>Do/Does …?</b> · Verneinung: <b>don't / doesn't</b><br>
+    ❓ Present Progressive: <b>am/is/are …?</b> · Verneinung: <b>'m not / isn't / aren't</b><br>
+    📝 Bei manchen Aufgaben steht ein grünes Schild, ob du die <b>Kurzform</b> (doesn't) oder <b>Langform</b> (does not) brauchst – schau genau hin!</p>
+    <button class="btn primary" onclick="show('start')">Los geht's! ▶</button>
+  </div>
+</div>
+
+<!-- ============ QUIZ ============ -->
+<div class="wrap hide" id="screen-quiz">
+  <div class="hud">
+    <span class="name" id="hudName">🦊</span>
+    <span class="pill" id="hudLevel">Level 1</span>
+    <span class="pill" id="hudStreak">🔥 0</span>
+    <span class="pill" id="hudProg">1 / 10</span>
+    <div class="xpwrap">
+      <div class="xpbar"><div class="xpfill" id="xpfill"></div></div>
+      <div class="xptxt"><span id="xpLevelName">Wort-Entdecker</span><span id="xpNum">0 XP</span></div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="qmeta"><span id="qTag"></span><span id="qFormat"></span></div>
+    <div class="question" id="qText"></div>
+    <div id="qBody"></div>
+    <div class="feedback" id="feedback"></div>
+    <button class="btn primary hide" id="nextBtn">Weiter ▶</button>
+  </div>
+</div>
+
+<!-- ============ RESULT ============ -->
+<div class="wrap hide" id="screen-result">
+  <div class="card center">
+    <span class="emoji-big" id="resEmoji">🎉</span>
+    <h1 id="resTitle">Super gemacht!</h1>
+    <div class="stat"><span>✅ Richtige Antworten</span><b id="resCorrect">0</b></div>
+    <div class="stat"><span>🎯 Trefferquote</span><b id="resAcc">0%</b></div>
+    <div class="stat"><span>⭐ XP in dieser Runde</span><b id="resXP">0</b></div>
+    <div class="stat"><span>🔥 Längste Serie</span><b id="resStreak">0</b></div>
+    <div class="stat"><span id="resLevelLine">🏅 Level</span><b id="resLevel">1</b></div>
+    <div id="resBadges" class="badges"></div>
+  </div>
+  <div class="card">
+    <div class="row">
+      <button class="btn primary" id="againBtn">🔄 Nochmal</button>
+      <button class="btn ghost" id="resBoardBtn">📊 Bestenliste</button>
+    </div>
+    <button class="btn ghost" onclick="show('start')">🏠 Startseite</button>
+  </div>
+</div>
+
+<!-- ============ LEADERBOARD ============ -->
+<div class="wrap hide" id="screen-board">
+  <div class="card">
+    <h1 class="center">📊 Bestenliste</h1>
+    <p class="muted center">Wer hat die meisten XP? Spielt mehr Runden, um aufzusteigen!</p>
+    <div id="boardBody"></div>
+  </div>
+  <div class="card">
+    <button class="btn primary" onclick="show('start')">🏠 Zur Startseite</button>
+    <button class="btn ghost" id="clearBoardBtn">🗑️ Liste leeren (für Lehrkraft)</button>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+/* ============================================================
+   FRAGEN-DATENBANK
+   type: 'mc' | 'fill' | 'tense' | 'check' | 'build'
+   ============================================================ */
+const BANKS = {
+  sp: [
+    {type:'mc', text:'I ___ football every Monday.', options:['play','plays','am playing'], answer:'play',
+     explain:'Signalwort <b>every Monday</b> = regelmäßig → Simple Present. Nach <b>I</b> nimmst du die Grundform: <b>play</b>.'},
+    {type:'mc', text:'My sister ___ her teeth twice a day.', options:['brush','brushs','brushes'], answer:'brushes',
+     explain:'<b>he/she/it</b> braucht ein -s. Weil das Verb auf <b>-sh</b> endet, hängst du <b>-es</b> an: <b>brushes</b>.'},
+    {type:'mc', text:'Dogs ___ a lot.', options:['bark','barks','are barking'], answer:'bark',
+     explain:'<b>Dogs</b> ist Plural (mehrere) → kein -s am Verb: <b>bark</b>.'},
+    {type:'mc', text:'Water ___ at 100 degrees.', options:['boil','boils','is boiling'], answer:'boils',
+     explain:'Eine allgemeine <b>Tatsache</b> → Simple Present. <b>water</b> = it → <b>boils</b>.'},
+    {type:'fill', text:'She ___ to school by bike.', hint:'go', answer:['goes'],
+     explain:'<b>he/she/it</b>: aus <b>go</b> wird <b>goes</b> (-es).'},
+    {type:'fill', text:'My dad ___ in a hospital.', hint:'work', answer:['works'],
+     explain:'Ein Beruf/eine Tatsache → Simple Present. he/she/it + -s: <b>works</b>.'},
+    {type:'fill', text:'The children ___ outside after lunch.', hint:'play', answer:['play'],
+     explain:'<b>children</b> = Plural → Grundform ohne -s: <b>play</b>.'},
+    {type:'fill', text:'Tom ___ two cats.', hint:'have', answer:['has'],
+     explain:'he/she/it macht aus <b>have</b> → <b>has</b> (unregelmäßig).'},
+    {type:'fill', text:'My baby brother ___ a lot.', hint:'cry', answer:['cries'],
+     explain:'Konsonant + <b>y</b> → das y wird zu <b>ies</b>: <b>cries</b>.'},
+    {type:'tense', text:'We always have breakfast at seven.', answer:'sp',
+     explain:'<b>always</b> (immer) zeigt: regelmäßig → <b>Simple Present</b>.'},
+    {type:'tense', text:'My grandma reads the newspaper every morning.', answer:'sp',
+     explain:'<b>every morning</b> = regelmäßig → <b>Simple Present</b>.'},
+    {type:'check', text:'She go to bed at nine.', answer:false,
+     explain:'Falsch! Bei <b>he/she/it</b> braucht <b>go</b> ein -es → <b>She goes to bed at nine.</b>'},
+    {type:'check', text:'I like ice cream.', answer:true,
+     explain:'Richtig! <b>I</b> + Grundform: <b>like</b>. Alles korrekt. 👍'},
+    {type:'build', words:['plays','He','tennis','on Sundays'], answer:['He','plays','tennis','on Sundays'],
+     explain:'he → <b>plays</b> (mit -s). Wortstellung: Wer? + Verb + Rest → <b>He plays tennis on Sundays.</b>'},
+    {type:"mc", text:"___ you like pizza?", options:["Do","Does","Are"], answer:"Do", explain:"Frage im Simple Present mit I/you/we/they → <b>Do …?</b> → Do you like pizza?"},
+    {type:"mc", text:"___ your sister play the piano?", options:["Do","Does","Is"], answer:"Does", explain:"Frage mit he/she/it → <b>Does …?</b> Das -s steckt schon in does; das Verb bleibt Grundform: play."},
+    {type:"mc", text:"He ___ eat meat.", form:"Kurzform", options:["does not","doesn't","isn't"], answer:"doesn't", explain:"Beide Formen verneinen richtig – gefragt war die <b>Kurzform</b>: <b>doesn't</b> = does not. (he/she/it, Verb bleibt Grundform: eat.)"},
+    {type:"mc", text:"I ___ like spinach.", form:"Kurzform", options:["don't","doesn't","am not"], answer:"don't", explain:"I/you/we/they verneint man mit <b>don't</b> (= do not). he/she/it → doesn't. Hier die Kurzform: <b>don't</b>."},
+    {type:"fill", text:"___ they live in London?", hint:"Frage", answer:["Do"], explain:"I/you/we/they → <b>Do …?</b> → Do they live in London?"},
+    {type:"fill", text:"She ___ play tennis.", form:"Langform", answer:["does not"], other:"doesn't", explain:"he/she/it verneint mit <b>does not</b> (Langform) = doesn't (Kurzform). Verb bleibt Grundform: play."},
+    {type:"fill", text:"We ___ like horror films.", form:"Kurzform", answer:["don't"], other:"do not", explain:"we → <b>don't</b> (Kurzform) = do not (Langform)."},
+    {type:"fill", text:"My dad ___ drink coffee.", form:"Kurzform", answer:["doesn't"], other:"does not", explain:"he/she/it → <b>doesn't</b> (Kurzform) = does not. Verb bleibt Grundform: drink."},
+    {type:"build", words:["like","Do","apples?","you"], answer:["Do","you","like","apples?"], explain:"Frage im Simple Present: <b>Do</b> + you + Verb + Rest + ? → Do you like apples?"},
+  ],
+
+  pp: [
+    {type:'mc', text:'Listen! The baby ___.', options:['cries','is crying','cry'], answer:'is crying',
+     explain:'<b>Listen!</b> = genau jetzt → Present Progressive. it → <b>is + crying</b>.'},
+    {type:'mc', text:'Look! It ___ outside.', options:['rains','is raining','rain'], answer:'is raining',
+     explain:'<b>Look!</b> = jetzt → <b>is raining</b> (it → is).'},
+    {type:'mc', text:'I ___ my homework right now.', options:['do','am doing','doing'], answer:'am doing',
+     explain:'<b>right now</b> = jetzt. <b>I</b> → <b>am + doing</b>.'},
+    {type:'mc', text:'They ___ in the pool at the moment.', options:['swim','are swimming','swims'], answer:'are swimming',
+     explain:'<b>at the moment</b> = jetzt. they → are. <b>swim → swimming</b> (das m wird verdoppelt).'},
+    {type:'mc', text:'Shh! Dad ___ a phone call.', options:['makes','is making','make'], answer:'is making',
+     explain:'<b>Shh!</b> zeigt: jetzt gerade → <b>is making</b> (make → making, das stumme -e fällt weg).'},
+    {type:'fill', text:'Be quiet! The baby ___.', hint:'sleep', answer:['is sleeping'],
+     explain:'Jetzt gerade → Present Progressive. it → <b>is sleeping</b>.'},
+    {type:'fill', text:'Look! She ___ a sandwich.', hint:'make', answer:['is making'],
+     explain:'<b>make → making</b> (stummes -e fällt weg). she → <b>is making</b>.'},
+    {type:'fill', text:'We ___ on the bus now.', hint:'sit', answer:['are sitting'],
+     explain:'<b>now</b> = jetzt. <b>sit → sitting</b> (t wird verdoppelt). we → <b>are sitting</b>.'},
+    {type:'fill', text:'I ___ to the bus stop!', hint:'run', answer:['am running'],
+     explain:'<b>run → running</b> (n wird verdoppelt). I → <b>am running</b>.'},
+    {type:'fill', text:'He ___ an email at the moment.', hint:'write', answer:['is writing'],
+     explain:'<b>write → writing</b> (stummes -e fällt weg). he → <b>is writing</b>.'},
+    {type:'tense', text:'Look! The cat is climbing the tree.', answer:'pp',
+     explain:'<b>Look!</b> + <b>is climbing</b> = es passiert jetzt → <b>Present Progressive</b>.'},
+    {type:'check', text:'She is play with her doll.', answer:false,
+     explain:'Falsch! Nach <b>is</b> braucht das Verb <b>-ing</b> → <b>She is playing with her doll.</b>'},
+    {type:'check', text:'They are dancing in the kitchen.', answer:true,
+     explain:'Richtig! <b>are + dancing</b> ist korrekt (Present Progressive). 👍'},
+    {type:'build', words:['is','He','an apple','eating'], answer:['He','is','eating','an apple'],
+     explain:'Present Progressive: Wer? + <b>am/is/are</b> + Verb-<b>ing</b> + Rest → <b>He is eating an apple.</b>'},
+    {type:"mc", text:"___ they playing football?", options:["Is","Are","Do"], answer:"Are", explain:"Frage im Present Progressive: am/is/are kommt nach vorne. they → <b>Are …?</b> → Are they playing?"},
+    {type:"mc", text:"___ she reading a book?", options:["Is","Are","Does"], answer:"Is", explain:"she → <b>Is …?</b> → Is she reading? (am/is/are kommt nach vorne.)"},
+    {type:"mc", text:"___ listening to you.", form:"Kurzform", options:["I am not","I'm not","I amn't"], answer:"I'm not", explain:"Gefragt war die <b>Kurzform</b>: <b>I'm not</b> listening. Achtung: amn't gibt es NICHT! Langform: I am not."},
+    {type:"mc", text:"She ___ sleeping.", form:"Kurzform", options:["is not","isn't","aren't"], answer:"isn't", explain:"Beide Formen verneinen richtig – gefragt war die <b>Kurzform</b>: <b>isn't</b> = is not. (she → isn't + Verb-ing.)"},
+    {type:"fill", text:"___ you watching TV?", hint:"Frage", answer:["Are"], explain:"you → <b>Are …?</b> → Are you watching TV?"},
+    {type:"fill", text:"He ___ watching TV.", form:"Langform", answer:["is not"], other:"isn't", explain:"he → <b>is not</b> (Langform) = isn't (Kurzform). + Verb-ing: watching."},
+    {type:"fill", text:"They ___ working today.", form:"Kurzform", answer:["aren't"], other:"are not", explain:"they → <b>aren't</b> (Kurzform) = are not. + Verb-ing: working."},
+    {type:"fill", text:"We ___ playing outside.", form:"Kurzform", answer:["aren't"], other:"are not", explain:"we → <b>aren't</b> (Kurzform) = are not. + Verb-ing: playing."},
+    {type:"build", words:["sleeping?","Is","he"], answer:["Is","he","sleeping?"], explain:"Frage im Present Progressive: <b>Is</b> + he + Verb-ing → Is he sleeping?"},
+  ],
+
+  mixed: [
+    {type:'mc', text:'Sara ___ to music every evening.', options:['listens','is listening'], answer:'listens',
+     explain:'<b>every evening</b> = regelmäßig → Simple Present: <b>listens</b>.'},
+    {type:'mc', text:'Be quiet! I ___ to music.', options:['listen','am listening'], answer:'am listening',
+     explain:'<b>Be quiet!</b> = genau jetzt → Present Progressive: <b>am listening</b>.'},
+    {type:'mc', text:'Look! Ben ___ football.', options:['plays','is playing'], answer:'is playing',
+     explain:'<b>Look!</b> = jetzt → <b>is playing</b>.'},
+    {type:'mc', text:'We ___ football every weekend.', options:['play','are playing'], answer:'play',
+     explain:'<b>every weekend</b> = regelmäßig → Simple Present: <b>play</b>.'},
+    {type:'mc', text:'The sun ___ in the east.', options:['rises','is rising'], answer:'rises',
+     explain:'Eine allgemeine Tatsache → Simple Present: <b>rises</b>.'},
+    {type:'mc', text:'Right now the children ___ a film.', options:['watch','are watching'], answer:'are watching',
+     explain:'<b>Right now</b> = jetzt → Present Progressive: <b>are watching</b>.'},
+    {type:'fill', text:'My mum ___ dinner every day.', hint:'cook', answer:['cooks'],
+     explain:'<b>every day</b> = regelmäßig → Simple Present. she → <b>cooks</b>.'},
+    {type:'fill', text:'Shh! Mum ___ dinner right now.', hint:'cook', answer:['is cooking'],
+     explain:'<b>right now</b> = jetzt → Present Progressive: <b>is cooking</b>.'},
+    {type:'fill', text:'Tom usually ___ to school.', hint:'walk', answer:['walks'],
+     explain:'<b>usually</b> (normalerweise) = regelmäßig → Simple Present: <b>walks</b>.'},
+    {type:'fill', text:'Look! Tom ___ to school.', hint:'walk', answer:['is walking'],
+     explain:'<b>Look!</b> = jetzt → Present Progressive: <b>is walking</b>.'},
+    {type:'tense', text:'She is reading a book right now.', answer:'pp',
+     explain:'<b>right now</b> + <b>is reading</b> → Present Progressive (jetzt).'},
+    {type:'tense', text:'He plays computer games every afternoon.', answer:'sp',
+     explain:'<b>every afternoon</b> = regelmäßig → Simple Present.'},
+    {type:'check', text:'I am going to school every day.', answer:false,
+     explain:'Falsch! <b>every day</b> = regelmäßig → Simple Present: <b>I go to school every day.</b>'},
+    {type:'check', text:'Listen! The teacher is talking.', answer:true,
+     explain:'Richtig! <b>Listen!</b> = jetzt → Present Progressive: <b>is talking</b>. 👍'},
+    {type:"mc", text:"___ you reading right now?", options:["Do","Are"], answer:"Are", explain:"right now = jetzt → Present-Progressive-Frage: <b>Are</b> you reading?"},
+    {type:"mc", text:"___ you read a lot?", options:["Do","Are"], answer:"Do", explain:"Allgemeine Gewohnheit (kein now) → Simple-Present-Frage: <b>Do</b> you read a lot?"},
+    {type:"mc", text:"He ___ playing right now.", form:"Kurzform", options:["doesn't","isn't"], answer:"isn't", explain:"right now → Present Progressive verneinen: <b>isn't</b> (= is not). doesn't wäre Simple Present."},
+    {type:"mc", text:"He ___ play football on Mondays.", form:"Kurzform", options:["doesn't","isn't"], answer:"doesn't", explain:"on Mondays = regelmäßig → Simple Present verneinen: <b>doesn't</b> (= does not)."}
+  ]
+};
+
+const MODE_INFO = {
+  sp:   {title:'Simple Present',      tag:'sp',  size:12, banks:['sp']},
+  pp:   {title:'Present Progressive', tag:'pp',  size:12, banks:['pp']},
+  mixed:{title:'Gemischt',            tag:'mix', size:12, banks:['mixed']},
+  mega: {title:'Mega-Mix',            tag:'mix', size:15, banks:['sp','pp','mixed']},
+};
+
+const FORMAT_LABEL = {
+  mc:'🔘 Wähle die richtige Form',
+  fill:'✏️ Tippe die richtige Form',
+  tense:'🟠🔵 Welche Zeit?',
+  check:'✅❌ Richtig oder falsch?',
+  build:'🧩 Bau den Satz',
+};
+
+const LEVELS = [
+  {min:0,    name:'Wort-Entdecker',     emoji:'🐣'},
+  {min:100,  name:'Satz-Sammler',       emoji:'🦊'},
+  {min:250,  name:'Grammatik-Genie',    emoji:'🧠'},
+  {min:450,  name:'Tempo-Meister',      emoji:'⏱️'},
+  {min:700,  name:'Englisch-Held',      emoji:'🦸'},
+  {min:1000, name:'Super-Sprachprofi',  emoji:'🚀'},
+  {min:1400, name:'Grammar Champion',   emoji:'👑'},
+];
+
+const BADGES = [
+  {id:'first',     emoji:'🌟', name:'Erste Runde',  desc:'Eine Runde geschafft'},
+  {id:'streak5',   emoji:'🔥', name:'Heiße Serie',  desc:'5 richtig in Folge'},
+  {id:'perfect',   emoji:'⭐', name:'Perfekt!',     desc:'Alles richtig'},
+  {id:'sp_pro',    emoji:'🟠', name:'SP-Profi',     desc:'Simple Present super'},
+  {id:'pp_pro',    emoji:'🔵', name:'PP-Profi',     desc:'Progressive super'},
+  {id:'mixmaster', emoji:'🏆', name:'Mix-Master',   desc:'Mega-Mix beendet'},
+  {id:'busy',      emoji:'💪', name:'Fleißig',      desc:'5 Runden gespielt'},
+];
+
+/* ============================================================ STATE & STORAGE */
+const LS_PLAYERS='spp_players_v1', LS_LAST='spp_last_v1', LS_MUTE='spp_mute_v1';
+let players = load(LS_PLAYERS, {});
+let muted = load(LS_MUTE, false);
+let state = null;
+
+function load(k,d){ try{return JSON.parse(localStorage.getItem(k)) ?? d;}catch(e){return d;} }
+function save(k,v){ try{localStorage.setItem(k,JSON.stringify(v));}catch(e){} }
+function savePlayers(){ save(LS_PLAYERS, players); }
+
+function getProfile(name){
+  if(!players[name]) players[name] = {name, totalXP:0, badges:[], games:0};
+  return players[name];
+}
+function levelInfo(xp){
+  let i=0;
+  for(let k=0;k<LEVELS.length;k++){ if(xp>=LEVELS[k].min) i=k; }
+  const cur=LEVELS[i], next=LEVELS[i+1];
+  const num=i+1;
+  let pct=100, toNext=0;
+  if(next){ pct=Math.round((xp-cur.min)/(next.min-cur.min)*100); toNext=next.min-xp; }
+  return {index:i, num, name:cur.name, emoji:cur.emoji, pct, toNext, isMax:!next};
+}
+
+/* ============================================================ SOUND */
+let audioCtx=null;
+function tone(freq,dur,type='sine',when=0,vol=.18){
+  if(muted) return;
+  try{
+    audioCtx = audioCtx || new (window.AudioContext||window.webkitAudioContext)();
+    const t=audioCtx.currentTime+when;
+    const o=audioCtx.createOscillator(), g=audioCtx.createGain();
+    o.type=type; o.frequency.value=freq;
+    g.gain.setValueAtTime(vol,t); g.gain.exponentialRampToValueAtTime(.001,t+dur);
+    o.connect(g); g.connect(audioCtx.destination); o.start(t); o.stop(t+dur);
+  }catch(e){}
+}
+function sCorrect(){ tone(660,.12,'triangle',0); tone(880,.16,'triangle',.1); }
+function sWrong(){ tone(180,.25,'sawtooth',0,.12); }
+function sLevel(){ [523,659,784,1046].forEach((f,i)=>tone(f,.18,'triangle',i*.09)); }
+
+/* ============================================================ NAVIGATION */
+const screens=['start','help','quiz','result','board'];
+function show(id){
+  screens.forEach(s=>document.getElementById('screen-'+s).classList.toggle('hide', s!==id));
+  window.scrollTo(0,0);
+  if(id==='board') renderBoard();
+  if(id==='start') refreshWelcome();
+}
+
+function currentName(){
+  const v=document.getElementById('nameInput').value.trim();
+  return v || 'Gast';
+}
+function refreshWelcome(){
+  const last=load(LS_LAST,'');
+  const inp=document.getElementById('nameInput');
+  if(last && !inp.value) inp.value=last;
+  const wb=document.getElementById('welcomeBack');
+  const name=inp.value.trim();
+  if(name && players[name]){
+    const li=levelInfo(players[name].totalXP);
+    wb.textContent=`Willkommen zurück, ${name}! ${li.emoji} Level ${li.num} · ${players[name].totalXP} XP`;
+    wb.classList.remove('hide');
+  } else { wb.classList.add('hide'); }
+}
+
+/* ============================================================ GAME */
+function shuffle(a){ a=a.slice(); for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1)); [a[i],a[j]]=[a[j],a[i]];} return a; }
+
+function startMode(mode){
+  const name=currentName();
+  save(LS_LAST,name);
+  const info=MODE_INFO[mode];
+  let pool=[];
+  info.banks.forEach(b=> pool=pool.concat(BANKS[b].map(q=>({...q,_bank:b}))));
+  pool=shuffle(pool).slice(0, Math.min(info.size, pool.length));
+  state={
+    mode, info, profile:getProfile(name),
+    queue:pool, index:0, correct:0, roundXP:0,
+    streak:0, bestStreak:0, answered:false, build:null,
+    levelAtStart: levelInfo(getProfile(name).totalXP).num,
+  };
+  show('quiz');
+  renderQuestion();
+}
+
+function updateHUD(){
+  const p=state.profile, li=levelInfo(p.totalXP);
+  document.getElementById('hudName').textContent = li.emoji+' '+p.name;
+  document.getElementById('hudLevel').textContent = 'Level '+li.num;
+  document.getElementById('hudStreak').textContent = '🔥 '+state.streak;
+  document.getElementById('hudProg').textContent = (state.index+1)+' / '+state.queue.length;
+  document.getElementById('xpfill').style.width = (li.isMax?100:Math.max(4,li.pct))+'%';
+  document.getElementById('xpLevelName').textContent = li.emoji+' '+li.name;
+  document.getElementById('xpNum').textContent = p.totalXP+' XP'+(li.isMax?' · MAX':' · '+li.toNext+' bis Level '+(li.num+1));
+}
+
+function gapHTML(text){ return text.replace('___','<span class="blank">______</span>'); }
+
+function renderQuestion(){
+  state.answered=false; state.build=null;
+  updateHUD();
+  const q=state.queue[state.index];
+  const body=document.getElementById('qBody');
+  const fb=document.getElementById('feedback');
+  fb.className='feedback'; fb.innerHTML='';
+  document.getElementById('nextBtn').classList.add('hide');
+
+  // tag + format label
+  const tagEl=document.getElementById('qTag');
+  const bankTag = q._bank==='sp'?'sp':q._bank==='pp'?'pp':'mix';
+  const tagName = q._bank==='sp'?'Simple Present':q._bank==='pp'?'Present Progressive':'Gemischt';
+  tagEl.innerHTML = `<span class="tag ${bankTag}">${tagName}</span>`;
+  document.getElementById('qFormat').textContent = FORMAT_LABEL[q.type]||'';
+
+  // question text
+  const qt=document.getElementById('qText');
+  if(q.type==='tense'){
+    qt.innerHTML = '„'+q.text+'"<br><span class="hint" style="font-size:1rem;">Welche Zeit ist das?</span>';
+  } else if(q.type==='check'){
+    qt.innerHTML = '„'+q.text+'"<br><span class="hint" style="font-size:1rem;">Ist dieser Satz richtig?</span>';
+  } else if(q.type==='build'){
+    qt.innerHTML = 'Bring die Wörter in die richtige Reihenfolge:';
+  } else {
+    let h=gapHTML(q.text);
+    if(q.hint) h+=' <span class="hint">('+q.hint+')</span>';
+    if(q.form){ const verb=(q.type==='fill')?'Schreib':'Wähle'; h+='<div style="margin-top:12px;"><span class="formtag">📝 '+verb+' die '+q.form+'</span></div>'; }
+    qt.innerHTML=h;
+  }
+
+  body.innerHTML='';
+  if(q.type==='mc') renderMC(q,body);
+  else if(q.type==='fill') renderFill(q,body);
+  else if(q.type==='tense') renderTense(q,body);
+  else if(q.type==='check') renderCheck(q,body);
+  else if(q.type==='build') renderBuild(q,body);
+}
+
+/* ---- MC ---- */
+function renderMC(q,body){
+  shuffle(q.options).forEach(opt=>{
+    const b=document.createElement('button');
+    b.className='opt'; b.textContent=opt;
+    b.onclick=()=>{ if(state.answered) return;
+      const ok = opt===q.answer;
+      [...body.children].forEach(c=>{ c.disabled=true;
+        if(c.textContent===q.answer) c.classList.add('correct');
+        else if(c===b) c.classList.add('wrong');
+      });
+      finish(ok,q);
+    };
+    body.appendChild(b);
+  });
+}
+/* ---- FILL ---- */
+function renderFill(q,body){
+  const inp=document.createElement('input'); inp.type='text';
+  inp.placeholder='Deine Antwort…'; inp.autocomplete='off'; inp.spellcheck=false; inp.autocapitalize='off';
+  const btn=document.createElement('button'); btn.className='btn primary'; btn.textContent='Prüfen ✓';
+  const go=()=>{ if(state.answered) return;
+    const norm=s=>s.toLowerCase().trim().replace(/\s+/g,' ');
+    const loose=s=>norm(s).replace(/['’`]/g,'');     // verzeiht fehlende Apostrophe
+    const valN=norm(inp.value), valL=loose(inp.value);
+    if(!valN){ inp.focus(); return; }
+    const hit=t=> norm(t)===valN || loose(t)===valL;
+    const ok=q.answer.some(hit);
+    inp.disabled=true; btn.disabled=true;
+    if(!ok && q.other && hit(q.other)){
+      // richtige Verneinung, aber falsche Form (Kurz/Lang) – eigene Rückmeldung
+      finish(false,q,'Gefragt war die '+q.form+': <b>'+q.answer[0]+'</b>',
+             'Fast! Das verneint zwar richtig, aber gefragt war die '+q.form+'.');
+    } else {
+      finish(ok,q,'Richtig wäre: <b>'+q.answer[0]+'</b>');
+    }
+  };
+  btn.onclick=go;
+  inp.addEventListener('keydown',e=>{ if(e.key==='Enter') go(); });
+  body.appendChild(inp); body.appendChild(btn);
+  setTimeout(()=>inp.focus(),50);
+}
+/* ---- TENSE ---- */
+function renderTense(q,body){
+  const wrap=document.createElement('div'); wrap.className='twocol';
+  [['sp','🟠 Simple Present'],['pp','🔵 Present Progressive']].forEach(([val,label])=>{
+    const b=document.createElement('button'); b.className='opt'; b.textContent=label;
+    b.onclick=()=>{ if(state.answered) return;
+      const ok=val===q.answer;
+      [...wrap.children].forEach(c=>c.disabled=true);
+      wrap.children[q.answer==='sp'?0:1].classList.add('correct');
+      if(!ok) b.classList.add('wrong');
+      finish(ok,q);
+    };
+    wrap.appendChild(b);
+  });
+  body.appendChild(wrap);
+}
+/* ---- CHECK ---- */
+function renderCheck(q,body){
+  const wrap=document.createElement('div'); wrap.className='twocol';
+  [[true,'✅ Richtig'],[false,'❌ Falsch']].forEach(([val,label])=>{
+    const b=document.createElement('button'); b.className='opt'; b.textContent=label;
+    b.onclick=()=>{ if(state.answered) return;
+      const ok=val===q.answer;
+      [...wrap.children].forEach(c=>c.disabled=true);
+      wrap.children[q.answer?0:1].classList.add('correct');
+      if(!ok) b.classList.add('wrong');
+      finish(ok,q);
+    };
+    wrap.appendChild(b);
+  });
+  body.appendChild(wrap);
+}
+/* ---- BUILD ---- */
+function renderBuild(q,body){
+  state.build={placed:[], pool:shuffle(q.words)};
+  const slots=document.createElement('div'); slots.className='slots'; slots.id='slots';
+  const pool=document.createElement('div'); pool.className='pool'; pool.id='pool';
+  const btn=document.createElement('button'); btn.className='btn primary'; btn.textContent='Prüfen ✓';
+  btn.onclick=()=>{ if(state.answered) return;
+    if(state.build.placed.length<q.words.length){ flash(btn,'Erst alle Wörter einsetzen!'); return; }
+    const ok = state.build.placed.join(' ')===q.answer.join(' ');
+    finish(ok,q,'Richtig wäre: <b>'+q.answer.join(' ')+'</b>');
+  };
+  body.appendChild(slots); body.appendChild(pool); body.appendChild(btn);
+  drawBuild();
+}
+function drawBuild(){
+  const q=state.queue[state.index];
+  const slots=document.getElementById('slots'), pool=document.getElementById('pool');
+  slots.innerHTML=''; pool.innerHTML='';
+  state.build.placed.forEach((w,i)=>{
+    const c=document.createElement('button'); c.className='chip placed'; c.textContent=w;
+    c.onclick=()=>{ if(state.answered) return;
+      state.build.placed.splice(i,1); state.build.pool.push(w); drawBuild(); };
+    slots.appendChild(c);
+  });
+  state.build.pool.forEach((w,i)=>{
+    const c=document.createElement('button'); c.className='chip'; c.textContent=w;
+    c.onclick=()=>{ if(state.answered) return;
+      state.build.pool.splice(i,1); state.build.placed.push(w); drawBuild(); };
+    pool.appendChild(c);
+  });
+}
+function flash(btn,msg){ const old=btn.textContent; btn.textContent=msg; setTimeout(()=>btn.textContent=old,900); }
+
+/* ---- FINISH ONE QUESTION ---- */
+const PRAISE=['Super! 🎉','Klasse! 🌟','Stark! 💪','Genau! ✅','Perfekt! ⭐','Top! 🚀'];
+const NICE=['Fast! Schau mal:','Kein Problem – so geht\'s:','Knapp daneben:','Gleich klappt\'s:'];
+
+function finish(ok,q,extra,headOverride){
+  state.answered=true;
+  const fb=document.getElementById('feedback');
+  if(ok){
+    state.correct++; state.streak++; state.bestStreak=Math.max(state.bestStreak,state.streak);
+    const gain=10+Math.min(state.streak-1,5)*2;
+    state.roundXP+=gain;
+    const before=levelInfo(state.profile.totalXP).num;
+    state.profile.totalXP+=gain;
+    const after=levelInfo(state.profile.totalXP).num;
+    sCorrect(); confetti(14);
+    fb.className='feedback ok show';
+    fb.innerHTML='<span class="head">'+pick(PRAISE)+' +'+gain+' XP</span><span class="why">'+q.explain+'</span>';
+    if(after>before){ sLevel(); confetti(40); showToast('🆙 LEVEL '+after+'! '+levelInfo(state.profile.totalXP).emoji+' '+levelInfo(state.profile.totalXP).name); }
+  } else {
+    state.streak=0; sWrong();
+    fb.className='feedback no show';
+    fb.innerHTML='<span class="head">'+(headOverride||pick(NICE))+'</span><span class="why">'+q.explain+(extra?'<br>'+extra:'')+'</span>';
+  }
+  updateHUD();
+  const nb=document.getElementById('nextBtn');
+  nb.textContent = (state.index+1>=state.queue.length)?'Ergebnis ansehen 🏁':'Weiter ▶';
+  nb.classList.remove('hide');
+}
+function pick(a){ return a[Math.floor(Math.random()*a.length)]; }
+
+document.getElementById('nextBtn').onclick=()=>{
+  state.index++;
+  if(state.index>=state.queue.length) endRound();
+  else renderQuestion();
+};
+
+/* ============================================================ END ROUND */
+function endRound(){
+  const p=state.profile, total=state.queue.length, acc=Math.round(state.correct/total*100);
+  p.games++;
+  // badges
+  const newly=[];
+  const give=id=>{ if(!p.badges.includes(id)){ p.badges.push(id); newly.push(id);} };
+  give('first');
+  if(state.bestStreak>=5) give('streak5');
+  if(state.correct===total) give('perfect');
+  if(state.mode==='sp' && acc>=80) give('sp_pro');
+  if(state.mode==='pp' && acc>=80) give('pp_pro');
+  if(state.mode==='mega') give('mixmaster');
+  if(p.games>=5) give('busy');
+  savePlayers();
+
+  const li=levelInfo(p.totalXP);
+  document.getElementById('resEmoji').textContent = acc>=80?'🏆':acc>=50?'😃':'🌱';
+  document.getElementById('resTitle').textContent = (acc>=80?'Fantastisch, ':acc>=50?'Gut gemacht, ':'Weiter üben, ')+p.name+'!';
+  document.getElementById('resCorrect').textContent = state.correct+' / '+total;
+  document.getElementById('resAcc').textContent = acc+'%';
+  document.getElementById('resXP').textContent = '+'+state.roundXP+' XP';
+  document.getElementById('resStreak').textContent = '🔥 '+state.bestStreak;
+  document.getElementById('resLevel').textContent = li.num+' · '+li.emoji;
+  document.getElementById('resLevelLine').textContent = '🏅 Level ('+li.name+')';
+
+  const bb=document.getElementById('resBadges'); bb.innerHTML='';
+  BADGES.forEach(b=>{
+    const owned=p.badges.includes(b.id);
+    const d=document.createElement('div');
+    d.className='badge'+(owned?'':' locked')+(newly.includes(b.id)?' new':'');
+    d.innerHTML='<span class="be">'+(owned?b.emoji:'🔒')+'</span>'+b.name+'<br><span class="muted" style="font-weight:normal;font-size:.72rem;">'+b.desc+'</span>';
+    bb.appendChild(d);
+  });
+  if(acc>=80) confetti(60);
+  show('result');
+}
+
+/* ============================================================ LEADERBOARD */
+function renderBoard(){
+  const arr=Object.values(players).sort((a,b)=>b.totalXP-a.totalXP);
+  const me=load(LS_LAST,'');
+  const box=document.getElementById('boardBody');
+  if(arr.length===0){ box.innerHTML='<p class="center muted">Noch keine Punkte. Spielt eine Runde! 🎮</p>'; return; }
+  let html='<table><tr><th class="rank">#</th><th>Name</th><th>Level</th><th>XP</th><th>Spiele</th></tr>';
+  arr.forEach((p,i)=>{
+    const li=levelInfo(p.totalXP);
+    const medal=i===0?'🥇':i===1?'🥈':i===2?'🥉':(i+1);
+    html+='<tr class="'+(p.name===me?'me':'')+'"><td class="rank">'+medal+'</td><td>'+esc(p.name)+'</td><td>'+li.emoji+' '+li.num+'</td><td><b>'+p.totalXP+'</b></td><td>'+p.games+'</td></tr>';
+  });
+  html+='</table>';
+  box.innerHTML=html;
+}
+function esc(s){ return String(s).replace(/[<>&]/g,c=>({'<':'&lt;','>':'&gt;','&':'&amp;'}[c])); }
+
+/* ============================================================ FX */
+function confetti(n){
+  const colors=['#ff5a5f','#ffcc33','#2ecc71','#4dd0ff','#7c4dff','#ff8a00'];
+  for(let i=0;i<n;i++){
+    const c=document.createElement('div'); c.className='confetti';
+    c.style.left=Math.random()*100+'vw';
+    c.style.background=colors[Math.floor(Math.random()*colors.length)];
+    c.style.transform='rotate('+Math.random()*360+'deg)';
+    const dur=1.1+Math.random()*1.1;
+    c.animate([
+      {transform:'translateY(0) rotate(0deg)',opacity:1},
+      {transform:'translateY(108vh) rotate('+(360+Math.random()*360)+'deg)',opacity:1}
+    ],{duration:dur*1000,easing:'cubic-bezier(.2,.6,.4,1)'});
+    document.body.appendChild(c);
+    setTimeout(()=>c.remove(),dur*1000+50);
+  }
+}
+let toastTimer;
+function showToast(msg){
+  const t=document.getElementById('toast');
+  t.textContent=msg; t.classList.remove('show'); void t.offsetWidth; t.classList.add('show');
+  clearTimeout(toastTimer); toastTimer=setTimeout(()=>t.classList.remove('show'),2400);
+}
+
+/* ============================================================ WIRE UP */
+document.querySelectorAll('[data-mode]').forEach(b=> b.onclick=()=>startMode(b.dataset.mode));
+document.getElementById('boardBtn').onclick=()=>show('board');
+document.getElementById('resBoardBtn').onclick=()=>show('board');
+document.getElementById('helpBtn').onclick=()=>show('help');
+document.getElementById('homeBtn').onclick=()=>show('start');
+document.getElementById('againBtn').onclick=()=>startMode(state.mode);
+document.getElementById('nameInput').addEventListener('input',refreshWelcome);
+document.getElementById('clearBoardBtn').onclick=()=>{
+  if(confirm('Wirklich ALLE Punkte und Level löschen? (Kann nicht rückgängig gemacht werden)')){
+    players={}; savePlayers(); renderBoard(); refreshWelcome();
+  }
+};
+const soundBtn=document.getElementById('soundBtn');
+function paintSound(){ soundBtn.textContent=muted?'🔇':'🔊'; }
+soundBtn.onclick=()=>{ muted=!muted; save(LS_MUTE,muted); paintSound(); if(!muted) sCorrect(); };
+paintSound();
+refreshWelcome();
+</script>
+</body>
+</html>

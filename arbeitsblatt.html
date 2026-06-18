@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Arbeitsblatt – Simple Present &amp; Present Progressive (Klasse 5)</title>
+<style>
+  :root{
+    --acc:#0f7c79; --acctint:#e3f2f1; --acc2:#0b5e5c;
+    --ink:#1f2933; --soft:#5b6675; --line:#c2cbd4;
+    --amber:#b46412; --ambertint:#fbf0e1;
+  }
+  *{box-sizing:border-box;}
+  html,body{margin:0; padding:0;}
+  body{
+    font-family:"Segoe UI","Helvetica Neue",Arial,system-ui,sans-serif;
+    color:var(--ink); background:#737b85; font-size:11.2pt; line-height:1.45;
+    -webkit-print-color-adjust:exact; print-color-adjust:exact;
+  }
+
+  /* toolbar (nur Bildschirm) */
+  .toolbar{position:sticky; top:0; z-index:10; background:#1f2933; color:#fff;
+    padding:10px 16px; display:flex; gap:12px; align-items:center; justify-content:center; flex-wrap:wrap;}
+  .toolbar button{font:inherit; font-weight:bold; cursor:pointer; border:none; border-radius:8px;
+    padding:9px 18px; background:#0f7c79; color:#fff;}
+  .toolbar button:hover{background:#0b5e5c;}
+  .toolbar span{font-size:.85rem; opacity:.85;}
+
+  /* Papierseiten */
+  .page{
+    width:21cm; min-height:29.7cm; background:#fff; margin:14px auto; padding:1.4cm 1.5cm 1.2cm;
+    box-shadow:0 6px 22px rgba(0,0,0,.35); position:relative; display:flex; flex-direction:column;
+  }
+
+  /* Kopf */
+  header.sheet-head{border-bottom:3px solid var(--acc); padding-bottom:8px; margin-bottom:6px;}
+  .brand{display:flex; align-items:center; gap:10px; justify-content:space-between;}
+  .logo{display:flex; align-items:center; gap:9px;}
+  .logo .mark{width:34px; height:34px; border-radius:8px; background:var(--acc); color:#fff;
+    font-weight:800; display:flex; align-items:center; justify-content:center; font-size:15px; letter-spacing:.5px;}
+  .logo .name{font-weight:800; color:var(--acc2); font-size:13px; line-height:1.1;}
+  .logo .name small{display:block; font-weight:600; color:var(--soft); font-size:10px;}
+  .meta{text-align:right; font-size:10px; color:var(--soft);}
+  h1.title{font-size:19pt; margin:10px 0 2px; color:var(--ink);}
+  .subtitle{color:var(--acc2); font-weight:700; font-size:11pt; margin:0;}
+  .nameline{display:flex; gap:18px; margin-top:10px; font-size:10.5pt; color:var(--soft);}
+  .nameline .f{flex:1; border-bottom:1px solid var(--line); padding-bottom:2px;}
+  .infobar{display:flex; gap:16px; flex-wrap:wrap; margin-top:8px; font-size:9.5pt; color:var(--soft);}
+  .infobar b{color:var(--ink);}
+
+  /* Merkkasten */
+  .merk{background:var(--acctint); border:1px solid #bfe0de; border-left:6px solid var(--acc);
+    border-radius:8px; padding:12px 14px; margin:12px 0 14px;}
+  .merk h2{margin:0 0 6px; font-size:12pt; color:var(--acc2);}
+  .merk table{width:100%; border-collapse:collapse; font-size:10pt;}
+  .merk td{vertical-align:top; padding:3px 8px 3px 0; width:50%;}
+  .merk .tag{display:inline-block; font-weight:800; color:#fff; border-radius:4px; padding:1px 7px; font-size:9pt;}
+  .merk .t-sp{background:#d97a06;} .merk .t-pp{background:#1f86b4;}
+  .pill{display:inline-block; background:#fff; border:1px solid #bcd; border-radius:10px; padding:1px 8px; margin:2px 3px 0 0; font-size:8.8pt; color:var(--acc2);}
+
+  /* Aufgaben */
+  .ex{margin:0 0 13px;}
+  .ex h3{display:flex; align-items:baseline; gap:9px; font-size:11.5pt; margin:0 0 3px; color:var(--ink);}
+  .ex h3 .num{flex:0 0 auto; width:23px; height:23px; border-radius:50%; background:var(--acc); color:#fff;
+    display:inline-flex; align-items:center; justify-content:center; font-size:11pt; font-weight:800; align-self:center;}
+  .ex h3 .en{font-weight:600; color:var(--soft); font-size:9.5pt;}
+  .ex .pts{margin-left:auto; font-size:9pt; color:var(--soft); font-weight:600; align-self:center;}
+  ol.items{margin:4px 0 0; padding-left:34px;}
+  ol.items li{margin:5px 0; line-height:1.9;}
+  .bl{display:inline-block; min-width:90px; border-bottom:1.3px solid #4a5560; margin:0 3px; vertical-align:bottom;}
+  .bl.lg{min-width:150px;} .bl.xl{min-width:210px;}
+  i.hint{color:var(--acc2); font-style:italic;}
+  .form{float:right; font-weight:800; color:#fff; background:var(--acc2); border-radius:4px; padding:1px 8px; font-size:8.6pt;}
+  .opt{font-weight:700; letter-spacing:.5px;}
+  .choice{display:inline-block; border:1.2px solid var(--line); border-radius:5px; padding:0 7px; margin:0 4px;}
+
+  /* Schreibaufgabe */
+  .write{background:var(--ambertint); border:1px solid #ecd3ad; border-left:6px solid var(--amber); border-radius:8px; padding:12px 14px;}
+  .write h3 .num{background:var(--amber);}
+  .write h3 .num + *{}
+  .write .task{font-size:10.4pt; margin:6px 0 4px;}
+  .wordbank{font-size:9.3pt; background:#fff; border:1px dashed #d9b98a; border-radius:6px; padding:7px 10px; margin:6px 0 10px; color:#6b4a1d;}
+  .wordbank b{color:var(--amber);}
+  .lines .ln{height:0.92cm; border-bottom:1px solid #b9bfc7;}
+  .partlabel{font-weight:800; color:var(--amber); margin:10px 0 2px; font-size:10pt;}
+
+  /* Lösungen */
+  .solutions{}
+  .sol-head{background:#1f2933; color:#fff; border-radius:8px; padding:10px 14px; margin-bottom:12px;}
+  .sol-head h1{margin:0; font-size:15pt;} .sol-head p{margin:3px 0 0; font-size:9.5pt; opacity:.85;}
+  .sol-block{margin:0 0 11px; font-size:10pt;}
+  .sol-block h4{margin:0 0 3px; color:var(--acc2); font-size:11pt;}
+  .sol-block .a{color:#0b5e5c; font-weight:700;}
+  .sol-block ol{margin:3px 0; padding-left:22px;}
+  .sample{background:var(--acctint); border:1px solid #bfe0de; border-radius:6px; padding:8px 11px; font-size:9.6pt;}
+
+  footer.sheet-foot{margin-top:auto; border-top:1px solid var(--line); padding-top:5px;
+    display:flex; justify-content:space-between; font-size:8.4pt; color:var(--soft);}
+
+  hr.soft{border:none; border-top:1px solid #e5e9ee; margin:10px 0;}
+
+  @media print{
+    @page{ size:A4; margin:14mm; }
+    body{background:#fff;}
+    .toolbar{display:none;}
+    .page{width:auto; min-height:auto; margin:0; padding:0; box-shadow:none; break-after:page;}
+    .page:last-child{break-after:auto;}
+    .ex,.merk,.write{break-inside:avoid;}
+  }
+</style>
+</head>
+<body>
+
+<div class="toolbar">
+  <button onclick="window.print()">🖨️  Drucken / als PDF speichern</button>
+  <span>Tipp: Die letzte Seite enthält die Lösungen für die Lehrkraft – vor dem Kopieren ggf. entfernen.</span>
+</div>
+
+<!-- ===================== SEITE 1 ===================== -->
+<div class="page">
+  <header class="sheet-head">
+    <div class="brand">
+      <div class="logo">
+        <div class="mark">E5</div>
+        <div class="name">Grammar Sheets<small>Englisch · Sekundarstufe I</small></div>
+      </div>
+      <div class="meta">Vertretungsstunde Englisch<br>Klasse 5 · Grammatik</div>
+    </div>
+    <h1 class="title">Simple Present &amp; Present Progressive</h1>
+    <p class="subtitle">Aussage · Frage · Verneinung</p>
+    <div class="nameline">
+      <span class="f">Name: </span>
+      <span class="f" style="flex:.6;">Klasse: </span>
+      <span class="f" style="flex:.7;">Datum: </span>
+    </div>
+    <div class="infobar">
+      <span>⏱ <b>Bearbeitungszeit:</b> ca. 30–40 Min.</span>
+      <span>✎ <b>Sozialform:</b> Einzelarbeit</span>
+      <span>★ <b>Kompetenz:</b> die beiden Gegenwartsformen unterscheiden und korrekt bilden</span>
+    </div>
+  </header>
+
+  <div class="merk">
+    <h2>💡 Grammatik – kurz erklärt</h2>
+    <table>
+      <tr>
+        <td>
+          <span class="tag t-sp">SIMPLE PRESENT</span> – etwas passiert <b>regelmäßig</b> oder ist eine <b>Tatsache</b>.<br>
+          Bildung: Grundform; bei <b>he/she/it</b> ein <b>-s</b> (she play<b>s</b>).<br>
+          Frage: <b>Do/Does</b> … ?  ·  Verneinung: <b>don't / doesn't</b><br>
+          Signalwörter:
+          <span class="pill">every day</span><span class="pill">always</span><span class="pill">usually</span><span class="pill">often</span><span class="pill">on Mondays</span>
+        </td>
+        <td>
+          <span class="tag t-pp">PRESENT PROGRESSIVE</span> – etwas passiert <b>genau jetzt</b>.<br>
+          Bildung: <b>am / is / are</b> + Verb + <b>-ing</b> (she <b>is</b> play<b>ing</b>).<br>
+          Frage: <b>am/is/are</b> … ?  ·  Verneinung: <b>'m not / isn't / aren't</b><br>
+          Signalwörter:
+          <span class="pill">now</span><span class="pill">right now</span><span class="pill">at the moment</span><span class="pill">Look!</span><span class="pill">Listen!</span>
+        </td>
+      </tr>
+    </table>
+  </div>
+
+  <div class="ex">
+    <h3><span class="num">1</span> Setze das Verb im <u>Simple Present</u> ein. <span class="en">Use the correct form.</span><span class="pts">__ / 8 P.</span></h3>
+    <ol class="items">
+      <li>My sister <span class="bl"></span> her teeth every morning. <i class="hint">(brush)</i></li>
+      <li>We <span class="bl"></span> football on Mondays. <i class="hint">(play)</i></li>
+      <li>Tom <span class="bl"></span> two dogs. <i class="hint">(have)</i></li>
+      <li>The baby <span class="bl"></span> a lot. <i class="hint">(cry)</i></li>
+      <li>I <span class="bl"></span> to school by bike. <i class="hint">(go)</i></li>
+      <li>She <span class="bl"></span> English every day. <i class="hint">(study)</i></li>
+      <li>Cats <span class="bl"></span> milk. <i class="hint">(like)</i></li>
+      <li>My dad <span class="bl"></span> in a hospital. <i class="hint">(work)</i></li>
+    </ol>
+  </div>
+
+  <div class="ex">
+    <h3><span class="num">2</span> Setze das Verb im <u>Present Progressive</u> ein. <span class="en">am/is/are + verb-ing.</span><span class="pts">__ / 6 P.</span></h3>
+    <ol class="items">
+      <li>Look! It <span class="bl lg"></span> outside. <i class="hint">(rain)</i></li>
+      <li>Be quiet! The baby <span class="bl lg"></span>. <i class="hint">(sleep)</i></li>
+      <li>I <span class="bl lg"></span> my homework right now. <i class="hint">(do)</i></li>
+      <li>They <span class="bl lg"></span> in the pool at the moment. <i class="hint">(swim)</i></li>
+      <li>Listen! She <span class="bl lg"></span> a cake. <i class="hint">(make)</i></li>
+      <li>We <span class="bl lg"></span> on the bus now. <i class="hint">(sit)</i></li>
+    </ol>
+  </div>
+
+  <div class="ex">
+    <h3><span class="num">3</span> Simple Present <u>oder</u> Present Progressive? <span class="en">Decide with the signal words.</span><span class="pts">__ / 8 P.</span></h3>
+    <ol class="items">
+      <li>Sara <span class="bl lg"></span> to music every evening. <i class="hint">(listen)</i></li>
+      <li>Be quiet! I <span class="bl lg"></span> to music. <i class="hint">(listen)</i></li>
+      <li>We <span class="bl lg"></span> football every weekend. <i class="hint">(play)</i></li>
+      <li>Look! Ben <span class="bl lg"></span> football now. <i class="hint">(play)</i></li>
+      <li>My mum <span class="bl lg"></span> dinner every day. <i class="hint">(cook)</i></li>
+      <li>Shh! Mum <span class="bl lg"></span> dinner right now. <i class="hint">(cook)</i></li>
+      <li>The sun <span class="bl lg"></span> in the east. <i class="hint">(rise)</i></li>
+      <li>Right now the children <span class="bl lg"></span> a film. <i class="hint">(watch)</i></li>
+    </ol>
+  </div>
+
+  <footer class="sheet-foot">
+    <span>© 2026 Grammar Sheets · Englisch Klasse 5</span>
+    <span>Simple Present &amp; Present Progressive · Seite 1 / 4</span>
+  </footer>
+</div>
+
+<!-- ===================== SEITE 2 ===================== -->
+<div class="page">
+  <div class="ex">
+    <h3><span class="num">4</span> Fragen bilden. <span class="en">Complete and write the questions.</span><span class="pts">__ / 6 P.</span></h3>
+    <p style="margin:2px 0 4px; font-size:10pt;"><b>a)</b> Setze <span class="opt">Do, Does, Am, Is</span> oder <span class="opt">Are</span> ein.</p>
+    <ol class="items">
+      <li><span class="bl"></span> you like pizza?</li>
+      <li><span class="bl"></span> your sister play the piano?</li>
+      <li><span class="bl"></span> they playing football right now?</li>
+      <li><span class="bl"></span> she reading a book at the moment?</li>
+    </ol>
+    <p style="margin:8px 0 4px; font-size:10pt;"><b>b)</b> Schreibe die ganze Frage. <i class="hint">(Make a question.)</i></p>
+    <ol class="items" start="5">
+      <li>(you / play / tennis) &nbsp;→&nbsp; <span class="bl xl"></span> ?</li>
+      <li>(he / sleep / now) &nbsp;→&nbsp; <span class="bl xl"></span> ?</li>
+    </ol>
+  </div>
+
+  <div class="ex">
+    <h3><span class="num">5</span> Verneine die Sätze. <span class="en">Watch the form: short or long!</span><span class="pts">__ / 6 P.</span></h3>
+    <p style="margin:2px 0 6px; font-size:10pt;">Achte <b>genau</b> auf die geforderte Form: <b>Kurzform</b> (z. B. <i>doesn't</i>) oder <b>Langform</b> (z. B. <i>does not</i>).</p>
+    <ol class="items">
+      <li><span class="form">Langform</span>She <span class="bl lg"></span> play tennis.</li>
+      <li><span class="form">Kurzform</span>We <span class="bl lg"></span> like horror films.</li>
+      <li><span class="form">Kurzform</span>My dad <span class="bl lg"></span> drink coffee.</li>
+      <li><span class="form">Langform</span>He <span class="bl lg"></span> watching TV.</li>
+      <li><span class="form">Kurzform</span>They <span class="bl lg"></span> working today.</li>
+      <li><span class="form">Kurzform</span>The dog <span class="bl lg"></span> sleeping now.</li>
+    </ol>
+    <div class="wordbank" style="border-color:#bcd; background:#f3f8f8; color:#0b5e5c; margin-top:8px;">
+      💡 <b>Achtung:</b> Bei <i>I</i> gibt es <u>kein</u> „amn't". Die Kurzform von <b>I am not</b> ist <b>I'm not</b>.
+    </div>
+  </div>
+
+  <div class="ex">
+    <h3><span class="num">6</span> Richtig oder falsch? <span class="en">Tick ✓/✗ and correct the wrong sentences.</span><span class="pts">__ / 5 P.</span></h3>
+    <ol class="items">
+      <li>She go to bed at nine. &nbsp; <span class="choice">✓</span><span class="choice">✗</span><br>Korrektur: <span class="bl xl"></span></li>
+      <li>They are dancing in the kitchen. &nbsp; <span class="choice">✓</span><span class="choice">✗</span><br>Korrektur: <span class="bl xl"></span></li>
+      <li>She is play with her doll. &nbsp; <span class="choice">✓</span><span class="choice">✗</span><br>Korrektur: <span class="bl xl"></span></li>
+      <li>I am going to school every day. &nbsp; <span class="choice">✓</span><span class="choice">✗</span><br>Korrektur: <span class="bl xl"></span></li>
+      <li>Listen! The teacher is talking. &nbsp; <span class="choice">✓</span><span class="choice">✗</span><br>Korrektur: <span class="bl xl"></span></li>
+    </ol>
+  </div>
+
+  <footer class="sheet-foot">
+    <span>© 2026 Grammar Sheets · Englisch Klasse 5</span>
+    <span>Simple Present &amp; Present Progressive · Seite 2 / 4</span>
+  </footer>
+</div>
+
+<!-- ===================== SEITE 3 – SCHREIBAUFGABE ===================== -->
+<div class="page">
+  <div class="write ex">
+    <h3><span class="num">7</span> Schreibaufgabe – <i>My day &amp; right now</i> <span class="en">Write a short text.</span><span class="pts">__ / 12 P.</span></h3>
+    <p class="task">Stell dir vor: Du sitzt gerade im Klassenzimmer. Schreibe einen kurzen Text (mind. <b>6 Sätze</b>) in zwei Teilen. Achte auf die richtige Zeitform!</p>
+    <div class="wordbank">
+      <b>Wortspeicher / word bank:</b> get up · have breakfast · go to school · play · read · do homework · watch TV ·
+      write · listen · talk · draw &nbsp;|&nbsp; <b>Signalwörter:</b> every day, always, usually · now, right now, at the moment, Look!
+    </div>
+
+    <div class="partlabel">A) Mein Alltag – <span style="font-weight:600;">Simple Present</span></div>
+    <p style="margin:0 0 4px; font-size:9.6pt; color:#6b4a1d;">Schreibe 3 Sätze darüber, was du <b>jeden Tag / immer</b> machst.</p>
+    <div class="lines">
+      <div class="ln"></div><div class="ln"></div><div class="ln"></div>
+    </div>
+
+    <div class="partlabel" style="margin-top:12px;">B) Gerade jetzt – <span style="font-weight:600;">Present Progressive</span></div>
+    <p style="margin:0 0 4px; font-size:9.6pt; color:#6b4a1d;">Schreibe 3 Sätze darüber, was du und deine Mitschüler:innen <b>genau jetzt</b> macht.</p>
+    <div class="lines">
+      <div class="ln"></div><div class="ln"></div><div class="ln"></div><div class="ln"></div>
+    </div>
+
+    <p style="margin-top:12px; font-size:9.3pt; color:#6b4a1d;">★ <b>Zusatz (freiwillig):</b> Schreibe noch eine <b>Frage</b> und eine <b>Verneinung</b> zu deinem Tag.</p>
+    <div class="lines">
+      <div class="ln"></div><div class="ln"></div>
+    </div>
+  </div>
+
+  <footer class="sheet-foot">
+    <span>© 2026 Grammar Sheets · Englisch Klasse 5</span>
+    <span>Simple Present &amp; Present Progressive · Seite 3 / 4</span>
+  </footer>
+</div>
+
+<!-- ===================== SEITE 4 – LÖSUNGEN ===================== -->
+<div class="page solutions">
+  <div class="sol-head">
+    <h1>🔑 Lösungen – nur für die Lehrkraft</h1>
+    <p>Vertretungsstunde Englisch · Klasse 5 · Diese Seite vor dem Kopieren für die SuS entfernen.</p>
+  </div>
+
+  <div class="sol-block">
+    <h4>Aufgabe 1 – Simple Present</h4>
+    <span class="a">1</span> brushes &nbsp; <span class="a">2</span> play &nbsp; <span class="a">3</span> has &nbsp; <span class="a">4</span> cries &nbsp;
+    <span class="a">5</span> go &nbsp; <span class="a">6</span> studies &nbsp; <span class="a">7</span> like &nbsp; <span class="a">8</span> works
+  </div>
+
+  <div class="sol-block">
+    <h4>Aufgabe 2 – Present Progressive</h4>
+    <span class="a">1</span> is raining &nbsp; <span class="a">2</span> is sleeping &nbsp; <span class="a">3</span> am doing &nbsp;
+    <span class="a">4</span> are swimming &nbsp; <span class="a">5</span> is making &nbsp; <span class="a">6</span> are sitting
+  </div>
+
+  <div class="sol-block">
+    <h4>Aufgabe 3 – Gemischt</h4>
+    <span class="a">1</span> listens &nbsp; <span class="a">2</span> am listening &nbsp; <span class="a">3</span> play &nbsp; <span class="a">4</span> is playing &nbsp;
+    <span class="a">5</span> cooks &nbsp; <span class="a">6</span> is cooking &nbsp; <span class="a">7</span> rises &nbsp; <span class="a">8</span> are watching
+  </div>
+
+  <div class="sol-block">
+    <h4>Aufgabe 4 – Fragen</h4>
+    a) <span class="a">1</span> Do &nbsp; <span class="a">2</span> Does &nbsp; <span class="a">3</span> Are &nbsp; <span class="a">4</span> Is<br>
+    b) <span class="a">5</span> Do you play tennis? &nbsp; <span class="a">6</span> Is he sleeping now?
+  </div>
+
+  <div class="sol-block">
+    <h4>Aufgabe 5 – Verneinungen <span style="font-weight:400; color:#5b6675; font-size:9pt;">(genaue Form beachten!)</span></h4>
+    <span class="a">1</span> does not <span style="color:#5b6675;">(Langform)</span> &nbsp;
+    <span class="a">2</span> don't <span style="color:#5b6675;">(Kurzform)</span> &nbsp;
+    <span class="a">3</span> doesn't <span style="color:#5b6675;">(Kurzform)</span> &nbsp;
+    <span class="a">4</span> is not <span style="color:#5b6675;">(Langform)</span> &nbsp;
+    <span class="a">5</span> aren't <span style="color:#5b6675;">(Kurzform)</span> &nbsp;
+    <span class="a">6</span> isn't <span style="color:#5b6675;">(Kurzform)</span>
+  </div>
+
+  <div class="sol-block">
+    <h4>Aufgabe 6 – Richtig oder falsch?</h4>
+    <span class="a">1</span> ✗ → She <b>goes</b> to bed at nine. &nbsp;
+    <span class="a">2</span> ✓ &nbsp;
+    <span class="a">3</span> ✗ → She <b>is playing</b> with her doll. &nbsp;
+    <span class="a">4</span> ✗ → I <b>go</b> to school every day. &nbsp;
+    <span class="a">5</span> ✓
+  </div>
+
+  <div class="sol-block">
+    <h4>Aufgabe 7 – Schreibaufgabe <span style="font-weight:400; color:#5b6675; font-size:9pt;">(individuelle Lösung – Beispiel)</span></h4>
+    <div class="sample">
+      <b>A) Simple Present:</b> Every day I get up at seven o'clock. I usually have breakfast with my family. I always go to school by bike.<br>
+      <b>B) Present Progressive:</b> Right now I am sitting in the classroom. My friend is writing in her book. Look! The teacher is talking to us.<br>
+      <b>★ Zusatz:</b> Do you like English? – I am not playing now.
+    </div>
+    <p style="font-size:9pt; color:#5b6675; margin:6px 0 0;">Bewertung: korrekte Zeitform &amp; Signalwort-Bezug (je 1 P. pro passendem Satz), Verbformen/Rechtschreibung. Verlaufsform = am/is/are + -ing; he/she/it im Simple Present mit -s.</p>
+  </div>
+
+  <footer class="sheet-foot">
+    <span>© 2026 Grammar Sheets · Englisch Klasse 5 · Lösungsblatt</span>
+    <span>Simple Present &amp; Present Progressive · Seite 4 / 4</span>
+  </footer>
+</div>
+
+</body>
+</html>
